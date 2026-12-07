@@ -1,0 +1,6 @@
+{
+  "name": "OCTA · Control Patrimonial",
+  "description": "Sistema integral de control patrimonial, inventario de bienes, escaneo de códigos, actas de entrega, oficinas y responsables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

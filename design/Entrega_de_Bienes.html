@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega de Bienes | Patrimonio Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b370a573bffa5c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1A365D',
+        'alert-orange': '#EA580C',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'neutral-badge': '#475569',
+        'on-neutral-badge': '#FFFFFF',
+        'neutral-badge-container': '#E2E8F0',
+        'on-neutral-badge-container': '#1E293B',
+        'light-primary': '#1A365D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3C',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#455F88',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF1FF',
+        'light-on-tertiary-container': '#133057',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F3F7',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F4F3F7',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF9FD',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ADC7F7',
+        'dark-primary': '#ADC7F7',
+        'dark-on-primary': '#133057',
+        'dark-primary-container': '#1A365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#7F2B00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#92ACDA',
+        'dark-on-tertiary': '#001B3C',
+        'dark-tertiary-container': '#2D476F',
+        'dark-on-tertiary-container': '#D6E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#1A365D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full bg-light-surface lg:flex">
+    <aside aria-label="Menú lateral" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant/50 lg:sticky lg:top-0 lg:min-h-screen p-4 justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxf7Vsq7-SV9Yl_LBByYDDtWmQllPV9ZSHvuTjHq1jr1deN38iusAhZI2OTrsk4C4s3vFol5pSsJ4TKLEqG_dRD9WnKNmor1onPd1uKlFSBwbJDxscx_l-h_cBdHMgL15Vmj2eqsJNaAtlf4VyuVn8CABVd-5H2anyzt0Pc0r-Pk_PNX6ANM6udBuH0miAzbAXjwM1obgKeYZf16FPDJfZMW5q82strGmVp3VX_MXLAUWJWw" alt="Logo OCTA" class="h-8 w-auto object-contain" data-stitch-original-src="dcaf8c44a1cb7077===../../images/octa_logo.jpg">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Patrimonio</span>
+        </div>
+        <nav aria-label="Navegación PC" class="flex flex-col gap-1">
+          <a href="../inicio-dashboard/InicioDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">home</span><span>Inicio</span></a>
+          <a href="../inventario/Inventario.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Inventario</span></a>
+          <a href="../escanear/Escanear.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span>Escanear</span></a>
+          <a href="../entrega-bienes/EntregaBienes.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary-container/70 text-light-primary font-label text-label-md"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">assignment_ind</span><span>Entregas</span></a>
+          <a href="../oficinas/Oficinas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">apartment</span><span>Oficinas</span></a>
+          <a href="../usuarios-responsables/UsuariosResponsables.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">group</span><span>Usuarios</span></a>
+          <a href="../historial-entregas/HistorialEntregas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">history</span><span>Historial</span></a>
+          <a data-admin-only="true" href="../historial-entregas/HistorialEntregas.html?export=1" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-success hover:bg-success-container/40 font-label text-label-md"><span class="material-symbols-outlined text-[20px]">table_view</span><span>Exportar Excel</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+      <div class="min-h-screen w-full max-w-[430px] lg:max-w-[1200px] mx-auto bg-light-surface relative pb-10">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest px-page-margin py-3.5 border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <a href="../ficha-del-bien/FichaDelBien.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a la ficha del bien" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/40 hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">Entrega de Bienes</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Individual o Kit Completo</p>
+        </div>
+      </div>
+      <a href="../historial-entregas/HistorialEntregas.html" class="px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Historial</a>
+    </header>
+
+    <!-- Selector de modo de entrega -->
+    <div class="px-page-margin pt-4">
+      <div role="tablist" aria-label="Tipo de entrega" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-lg bg-light-surface-container border border-light-outline-variant/40">
+        <button id="tab-single" type="button" role="tab" aria-selected="true" class="py-2 px-2 rounded-md bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm text-center">Entrega Individual</button>
+        <button id="tab-kit" type="button" role="tab" aria-selected="false" class="py-2 px-2 rounded-md text-light-on-surface-variant font-label text-label-sm text-center">Kit Completo / PC</button>
+      </div>
+    </div>
+
+    <form id="delivery-form" onsubmit="return false;" class="px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <!-- Selector de bien -->
+      <section aria-labelledby="bien-selector-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="bien-selector-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bien a entregar</h2>
+          <!-- COMPONENT: badge-success -->
+          <span id="delivery-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+            <span id="delivery-status-dot" class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="delivery-status-text" data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponible</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-low rounded-md p-2.5 border border-light-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQei9ET1tpAvnZBs6jPG6R_-czhGF7lglCITvze0KTf7kXDz63bU5PPttXTbMvYWcexV8TSKxmNXJPfzvSpMIg4V_G7DLDDEZ1ewB07HVQ985vvPMhqNwlc5MdrEioDOzTjuCI9pEAV-0KrTKV5bnOnDwIIvC-7y1QRpwuk-aPLcH15Z2-bTlHgPJTbRgNWCTI4ZF-0HmeK6c0KEXWLkWih6HM3pci_J965ubPoqb-gVimyke-BPgwnA" alt="CPU Dell OptiPlex 7010" class="w-14 h-14 rounded-md object-cover bg-light-surface-container-lowest shrink-0" data-stitch-original-src="9ec920ebd52cf314===../../images/asset_cpu_dell.jpg">
+          <div class="flex-1 min-w-0">
+            <label for="select-asset" class="sr-only">Seleccionar bien</label>
+            <select id="select-asset" class="w-full bg-transparent border-0 p-0 font-title text-title-sm text-light-on-surface focus:ring-0">
+              <option value="CPU Dell OptiPlex 7010" selected>CPU Dell OptiPlex 7010</option>
+              <option value="Monitor LG 27 IPS">Monitor LG 27&#34; IPS 27MP400</option>
+              <option value="Escritorio Ejecutivo Roble">Escritorio Ejecutivo Roble 150cm</option>
+            </select>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">PAT-2025-0142 · Stock: 6 uds.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destino, responsable, fecha, cantidad y observaciones -->
+      <section aria-labelledby="asignacion-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <h2 id="asignacion-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Datos de asignación</h2>
+
+        <!-- Selector de oficina -->
+        <div class="flex flex-col gap-1">
+          <label for="select-office" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Oficina destino</label>
+          <select id="select-office" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            <option value="Oficina Contabilidad" selected>Oficina Contabilidad · Piso 3</option>
+            <option value="Gerencia General">Gerencia General · Piso 4</option>
+            <option value="Soporte TI">Soporte TI · Piso 1</option>
+            <option value="Recursos Humanos">Recursos Humanos · Piso 2</option>
+          </select>
+        </div>
+
+        <!-- Selector de usuario responsable -->
+        <div class="flex flex-col gap-1">
+          <label for="select-user" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Usuario responsable</label>
+          <select id="select-user" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            <option value="María Fernanda López" selected>María Fernanda López (Jefa de Contabilidad)</option>
+            <option value="Carlos Mendoza">Carlos Mendoza (Analista TI)</option>
+            <option value="Lucía Paredes">Lucía Paredes (Coordinadora RR.HH.)</option>
+          </select>
+        </div>
+
+        <!-- Fecha de entrega & Cantidad -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="delivery-date" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Fecha de entrega</label>
+            <input id="delivery-date" type="date" value="2026-11-26" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="delivery-qty" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cantidad</label>
+            <input id="delivery-qty" type="number" min="1" max="6" value="1" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="flex flex-col gap-1">
+          <label for="delivery-notes" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Observaciones</label>
+          <textarea id="delivery-notes" rows="3" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-3 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">Se entrega equipo operativo con cable de corriente y periféricos sellados para puesto de contabilidad.</textarea>
+        </div>
+      </section>
+
+      <!-- Firma / Confirmación -->
+      <section aria-labelledby="firma-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="firma-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Firma de conformidad</h2>
+          <button id="clear-signature" type="button" class="font-label text-label-sm text-light-primary hover:underline">
+            Limpiar firma
+          </button>
+        </div>
+
+        <div class="relative rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant p-3 flex flex-col items-center justify-center h-28">
+          <svg id="sample-signature" width="180" height="56" viewBox="0 0 180 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Firma manuscrita del receptor">
+            <path d="M14 42C24 20 34 10 38 38C41 52 52 16 64 26C72 33 76 42 86 34C96 26 108 18 118 32C124 40 138 32 164 28" stroke="#1A365D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">María Fernanda López · DNI 45891203</span>
+        </div>
+
+        <label class="flex items-start gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Confirmo la recepción física del bien patrimonial en óptimas condiciones de funcionamiento.</span>
+        </label>
+      </section>
+
+      <!-- Confirmation Banner (hidden until submitted) -->
+      <div id="delivery-confirmed-banner" role="status" class="hidden rounded-lg p-3.5 bg-info-container text-on-info-container flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">task_alt</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Entrega confirmada</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">El bien cambió a estado <strong>Asignado</strong> y se registró en el historial permanente.</span>
+          </div>
+        </div>
+        <a id="single-acta-link" href="../ficha-entrega/FichaEntrega.html" class="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+          <span>Ver Ficha de Entrega / Acta</span>
+        </a>
+      </div>
+
+      <!-- Botón Confirmar Entrega -->
+      <!-- COMPONENT: button-with-icon -->
+      <button id="confirm-delivery-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirmar Entrega</span>
+      </button>
+    </form>
+
+    <!-- FLUJO: ENTREGAR KIT COMPLETO / COMPUTADORA COMPLETA -->
+    <form id="kit-form" onsubmit="return false;" class="hidden px-page-margin pt-4 flex flex-col gap-gutter-lg lg:grid lg:grid-cols-12 lg:gap-gutter-xl lg:items-start">
+      <div class="flex flex-col gap-gutter-lg lg:col-span-7">
+      <!-- Paso 1: Usuario Responsable -->
+      <section aria-labelledby="kit-paso1" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm pb-2 border-b border-light-outline-variant/30">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">1</span>
+          <h2 id="kit-paso1" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Usuario Responsable</h2>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="kit-user-select" class="font-label text-label-md text-light-on-surface">Seleccionar responsable</label>
+          <select id="kit-user-select" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-body text-body-md text-light-on-surface">
+            <option value="0">María Fernanda López Vargas · DNI 45891203</option>
+            <option value="1">Carlos Alberto Mendoza Quispe · DNI 43219876</option>
+            <option value="2">Lucía Paredes Silva · DNI 46102938</option>
+          </select>
+        </div>
+
+        <div id="kit-user-card" class="rounded-md bg-light-surface-container-low p-3 border border-light-outline-variant/40 grid grid-cols-2 gap-x-gutter-md gap-y-1 font-body text-body-sm">
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">DNI:</span> <span id="ku-dni" class="font-mono text-mono-sm tabular-nums">45891203</span></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Oficina:</span> <span id="ku-office">Contabilidad</span></div>
+          <div class="col-span-2"><span class="font-label text-label-sm text-light-on-surface-variant">Nombres y Apellidos:</span> <span id="ku-name">María Fernanda López Vargas</span></div>
+          <div class="col-span-2"><span class="font-label text-label-sm text-light-on-surface-variant">Dirección:</span> <span id="ku-addr">Av. Javier Prado Este 2450, San Borja</span></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Correo:</span> <span id="ku-email">mlopez@entidad.gob.pe</span></div>
+          <div><span class="font-label text-label-sm text-light-on-surface-variant">Celular:</span> <span id="ku-phone" class="font-mono text-mono-sm">987 654 321</span></div>
+          <div class="col-span-2"><span class="font-label text-label-sm text-light-on-surface-variant">Profesión:</span> <span id="ku-prof">Contadora Pública Colegiada</span></div>
+        </div>
+      </section>
+
+      <!-- Paso 2: Quien Entrega -->
+      <section aria-labelledby="kit-paso2" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm pb-2 border-b border-light-outline-variant/30">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">2</span>
+          <h2 id="kit-paso2" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Quien Entrega</h2>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="kit-deliverer-select" class="font-label text-label-md text-light-on-surface">Admin o Encargado</label>
+          <select id="kit-deliverer-select" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2.5 font-body text-body-md text-light-on-surface">
+            <option value="0">Jorge Ramírez Salazar · Admin de Almacén (DNI 40112233)</option>
+            <option value="1">Luis Torres (Usuario 1) · Encargado (DNI 44556677)</option>
+            <option value="2">Ana Quispe (Usuario 2) · Encargado (DNI 47889900)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Paso 3 y 4: Bienes del Kit, Búsqueda/Escaneo, Condición y Observaciones -->
+      <section aria-labelledby="kit-paso3" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm pb-2 border-b border-light-outline-variant/30">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">3</span>
+            <h2 id="kit-paso3" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bienes del Kit y Condición</h2>
+          </div>
+          <a href="../escanear/Escanear.html" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_scanner</span>
+            <span>Escanear</span>
+          </a>
+        </div>
+
+        <div id="kit-items-container" class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Paso 4: Observaciones Generales -->
+        <div class="flex flex-col gap-1 pt-2 border-t border-light-outline-variant/30">
+          <label for="kit-observations" class="font-label text-label-md text-light-on-surface">4. Observaciones del Kit</label>
+          <textarea id="kit-observations" rows="3" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-3 font-body text-body-md text-light-on-surface">Se hace entrega de kit completo operativo con cables de alimentación, HDMI y accesorios verificados.</textarea>
+        </div>
+      </section>
+      </div>
+
+      <!-- Columna derecha en PC: Resumen del Kit en vivo + Confirmar -->
+      <div class="flex flex-col gap-gutter-lg lg:col-span-5 lg:sticky lg:top-24">
+        <section aria-label="Resumen del Kit en vivo" class="hidden lg:flex lg:flex-col gap-gutter-md bg-light-surface-container-lowest rounded-lg p-4 border border-light-primary/25 shadow-sm">
+          <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant/30">
+            <h2 class="font-title text-title-md text-light-primary">Resumen del Kit en vivo</h2>
+            <span id="kit-live-count" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">5 bienes</span>
+          </div>
+          <ul id="kit-live-summary" class="flex flex-col gap-2 text-body-sm"></ul>
+        </section>
+
+      <!-- Confirmación Kit -->
+      <div id="kit-confirmed-banner" role="status" class="hidden rounded-lg p-3.5 bg-success-container text-on-success-container flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">task_alt</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md">Kit Completo Entregado</span>
+            <span id="kit-confirmed-desc" class="font-body text-body-sm">Todos los bienes pasaron a estado ASIGNADO y se actualizó el stock disponible.</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a id="kit-acta-link" href="../ficha-entrega/FichaEntrega.html" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm text-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+            <span>Ver Ficha / Acta</span>
+          </a>
+          <a href="../historial-entregas/HistorialEntregas.html" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-primary/40 font-label text-label-sm text-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+            <span>Historial</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Paso 5: Confirmar Entrega -->
+      <button id="confirm-kit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">5. Confirmar Entrega del Kit</span>
+      </button>
+      </div>
+    </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const USERS = [
+        { dni: '45891203', nombres: 'María Fernanda', apellidos: 'López Vargas', direccion: 'Av. Javier Prado Este 2450, San Borja', correo: 'mlopez@entidad.gob.pe', celular: '987 654 321', profesion: 'Contadora Pública Colegiada', oficina: 'Contabilidad' },
+        { dni: '43219876', nombres: 'Carlos Alberto', apellidos: 'Mendoza Quispe', direccion: 'Jr. Los Pinos 312, Lince', correo: 'cmendoza@entidad.gob.pe', celular: '991 223 445', profesion: 'Ingeniero de Sistemas', oficina: 'Soporte TI' },
+        { dni: '46102938', nombres: 'Lucía', apellidos: 'Paredes Silva', direccion: 'Calle Las Begonias 180, San Isidro', correo: 'lparedes@entidad.gob.pe', celular: '982 334 556', profesion: 'Licenciada en Administración', oficina: 'Recursos Humanos' }
+      ];
+      const DELIVERERS = [
+        { nombres: 'Jorge Ramírez Salazar', dni: '40112233', cargo: 'Admin de Almacén' },
+        { nombres: 'Luis Torres (Usuario 1)', dni: '44556677', cargo: 'Encargado de Entregas' },
+        { nombres: 'Ana Quispe (Usuario 2)', dni: '47889900', cargo: 'Encargado de Entregas' }
+      ];
+      const KIT_DEFAULTS = [
+        { slot: 'CPU', pat: 'PAT-2025-0142', serie: 'DL7010X992A', detalle: 'Dell OptiPlex 7010 SFF', especificaciones: 'Proc: Intel Core i7-13700 · RAM: 16 GB · Disco: 512 GB NVMe · Video: Intel UHD 770 · Placa: Dell Q670 · SO: Win 11 Pro', color: 'Negro', estado: 'Disponible', condicion: 'Nuevo', included: true },
+        { slot: 'Monitor', pat: 'PAT-2025-0218', serie: 'LGM27IPS884', detalle: 'Monitor LG 27" IPS', especificaciones: 'Serie: LGM27IPS884 · Cód. Pat.: PAT-2025-0218 (27", IPS, FHD)', color: 'Negro', estado: 'Disponible', condicion: 'Bueno', included: true },
+        { slot: 'UPS', pat: 'PAT-2024-0881', serie: 'APC1200VA441', detalle: 'APC Back-UPS 1200VA', especificaciones: 'Serie: APC1200VA441 · Cód. Pat.: PAT-2024-0881 (1200 VA)', color: 'Negro', estado: 'Disponible', condicion: 'Bueno', included: true },
+        { slot: 'Escritorio', pat: 'PAT-2025-0304', serie: 'ESC-RB-150', detalle: 'Escritorio Ejecutivo', especificaciones: 'Cód. Pat.: PAT-2025-0304 · Color: Roble natural · Dim: 150x70x75 cm', color: 'Roble natural', estado: 'Disponible', condicion: 'Nuevo', included: true },
+        { slot: 'Silla', pat: 'PAT-2025-0412', serie: 'SIL-ERG-092', detalle: 'Silla Ergonómica Mesh', especificaciones: 'Cód. Pat.: PAT-2025-0412 · Color: Negro · Tipo: Silla · Material: Giratoria', color: 'Negro', estado: 'Disponible', condicion: 'Nuevo', included: true }
+      ];
+
+      // Tabs
+      const tabSingle = document.getElementById('tab-single');
+      const tabKit = document.getElementById('tab-kit');
+      const formSingle = document.getElementById('delivery-form');
+      const formKit = document.getElementById('kit-form');
+
+      function switchTab(mode) {
+        const isKit = mode === 'kit';
+        formSingle.classList.toggle('hidden', isKit);
+        formKit.classList.toggle('hidden', !isKit);
+        tabSingle.className = !isKit
+          ? 'py-2 px-2 rounded-md bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm text-center'
+          : 'py-2 px-2 rounded-md text-light-on-surface-variant font-label text-label-sm text-center';
+        tabKit.className = isKit
+          ? 'py-2 px-2 rounded-md bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm text-center'
+          : 'py-2 px-2 rounded-md text-light-on-surface-variant font-label text-label-sm text-center';
+      }
+      if (tabSingle && tabKit) {
+        tabSingle.addEventListener('click', () => switchTab('single'));
+        tabKit.addEventListener('click', () => switchTab('kit'));
+      }
+
+      // Single delivery logic
+      const confirmBtn = document.getElementById('confirm-delivery-btn');
+      const banner = document.getElementById('delivery-confirmed-banner');
+      const statusBadge = document.getElementById('delivery-status-badge');
+      const statusDot = document.getElementById('delivery-status-dot');
+      const statusText = document.getElementById('delivery-status-text');
+      const clearSig = document.getElementById('clear-signature');
+      const sigSvg = document.getElementById('sample-signature');
+
+      if (clearSig && sigSvg) {
+        clearSig.addEventListener('click', () => sigSvg.classList.toggle('opacity-0'));
+      }
+
+      function saveDeliveryToDB(record, itemCount) {
+        try {
+          const db = JSON.parse(localStorage.getItem('patrimonio_deliveries_db') || '[]');
+          db.unshift(record);
+          localStorage.setItem('patrimonio_deliveries_db', JSON.stringify(db));
+
+          const stats = JSON.parse(localStorage.getItem('patrimonio_stock_stats') || '{"disponibles":342,"asignados":918}');
+          stats.disponibles = Math.max(0, stats.disponibles - itemCount);
+          stats.asignados = stats.asignados + itemCount;
+          localStorage.setItem('patrimonio_stock_stats', JSON.stringify(stats));
+        } catch (e) {}
+      }
+
+      if (confirmBtn && banner) {
+        confirmBtn.addEventListener('click', () => {
+          const actaId = `ACTA-2026-${String(Math.floor(100 + Math.random() * 900)).padStart(4, '0')}`;
+          const assetName = document.getElementById('select-asset').value;
+          const officeName = document.getElementById('select-office').value;
+          const notes = document.getElementById('delivery-notes').value;
+          saveDeliveryToDB({
+            acta: actaId,
+            fecha: '26/11/2026',
+            tipoEntrega: 'Entrega Individual',
+            responsable: { ...USERS[0], oficina: officeName },
+            quienEntrega: DELIVERERS[0],
+            observaciones: notes,
+            items: [{ tipo: 'Equipo', pat: 'PAT-2025-0142', serie: 'DL7010X992A', detalle: assetName, especificaciones: 'Entrega individual verificada', color: 'Negro', condicion: 'Bueno' }]
+          }, 1);
+
+          const singleLink = document.getElementById('single-acta-link');
+          if (singleLink) singleLink.href = `../ficha-entrega/FichaEntrega.html?acta=${encodeURIComponent(actaId)}`;
+          banner.classList.remove('hidden');
+          if (statusBadge && statusDot && statusText) {
+            statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container';
+            statusDot.className = 'w-1.5 h-1.5 rounded-full bg-info';
+            statusText.textContent = 'Asignado';
+          }
+        });
+      }
+
+      // Kit user selector
+      const kitUserSelect = document.getElementById('kit-user-select');
+      function updateKitUserCard() {
+        const u = USERS[Number(kitUserSelect ? kitUserSelect.value : 0)] || USERS[0];
+        document.getElementById('ku-dni').textContent = u.dni;
+        document.getElementById('ku-office').textContent = u.oficina;
+        document.getElementById('ku-name').textContent = `${u.nombres} ${u.apellidos}`;
+        document.getElementById('ku-addr').textContent = u.direccion;
+        document.getElementById('ku-email').textContent = u.correo;
+        document.getElementById('ku-phone').textContent = u.celular;
+        document.getElementById('ku-prof').textContent = u.profesion;
+      }
+      if (kitUserSelect) kitUserSelect.addEventListener('change', updateKitUserCard);
+
+      // Kit items renderer
+      const kitItemsContainer = document.getElementById('kit-items-container');
+      function renderKitItems() {
+        if (!kitItemsContainer) return;
+        kitItemsContainer.innerHTML = KIT_DEFAULTS.map((item, idx) => {
+          if (!item.included) {
+            return `
+              <div class="rounded-md bg-light-surface-container-low p-3 border border-dashed border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant">${item.slot} omitido del kit</span>
+                <button type="button" data-restore="${idx}" class="font-label text-label-sm text-light-primary hover:underline">Restaurar</button>
+              </div>
+            `;
+          }
+          const isAsig = item.estado === 'Asignado';
+          return `
+            <div class="rounded-md bg-light-surface-container-low p-3 border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-label text-label-sm text-light-primary">${item.slot}</span>
+                    <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${isAsig ? 'bg-info-container text-on-info-container' : 'bg-success-container text-on-success-container'}">${item.estado}</span>
+                  </div>
+                  <p class="font-title text-title-sm text-light-on-surface truncate">${item.detalle}</p>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.pat} · S/N: ${item.serie}</p>
+                </div>
+                <button type="button" data-remove="${idx}" class="font-label text-label-sm text-light-error hover:underline shrink-0">Quitar</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <input type="text" data-search-pat="${idx}" value="${item.pat}" aria-label="Buscar PAT o Serie de ${item.slot}" placeholder="PAT o Serie..." class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface" />
+                <select data-cond="${idx}" aria-label="Condición de ${item.slot}" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60 px-2.5 py-1.5 font-body text-body-sm text-light-on-surface">
+                  <option value="Nuevo" ${item.condicion === 'Nuevo' ? 'selected' : ''}>Nuevo</option>
+                  <option value="Bueno" ${item.condicion === 'Bueno' ? 'selected' : ''}>Bueno</option>
+                  <option value="Regular" ${item.condicion === 'Regular' ? 'selected' : ''}>Regular</option>
+                  <option value="Deteriorado" ${item.condicion === 'Deteriorado' ? 'selected' : ''}>Deteriorado</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        kitItemsContainer.querySelectorAll('[data-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            KIT_DEFAULTS[Number(btn.getAttribute('data-remove'))].included = false;
+            renderKitItems();
+          });
+        });
+        kitItemsContainer.querySelectorAll('[data-restore]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            KIT_DEFAULTS[Number(btn.getAttribute('data-restore'))].included = true;
+            renderKitItems();
+          });
+        });
+        kitItemsContainer.querySelectorAll('[data-cond]').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            KIT_DEFAULTS[Number(sel.getAttribute('data-cond'))].condicion = sel.value;
+          });
+        });
+        kitItemsContainer.querySelectorAll('[data-search-pat]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            KIT_DEFAULTS[Number(inp.getAttribute('data-search-pat'))].pat = inp.value || 'PAT-2025-0000';
+            renderKitItems();
+          });
+        });
+
+        const liveList = document.getElementById('kit-live-summary');
+        const liveCount = document.getElementById('kit-live-count');
+        const activeItems = KIT_DEFAULTS.filter((i) => i.included);
+        if (liveCount) liveCount.textContent = `${activeItems.length} bienes`;
+        if (liveList) {
+          liveList.innerHTML = activeItems.map((i) => `
+            <li class="flex items-center justify-between gap-2 py-1.5 border-b border-light-outline-variant/25 last:border-0">
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface truncate">${i.slot}: ${i.detalle}</p>
+                <p class="font-mono text-mono-sm text-light-primary tabular-nums">${i.pat}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">${i.condicion}</span>
+            </li>
+          `).join('');
+        }
+      }
+      renderKitItems();
+
+      const confirmKitBtn = document.getElementById('confirm-kit-btn');
+      const kitBanner = document.getElementById('kit-confirmed-banner');
+      if (confirmKitBtn && kitBanner) {
+        confirmKitBtn.addEventListener('click', () => {
+          const selectedUser = USERS[Number(kitUserSelect ? kitUserSelect.value : 0)] || USERS[0];
+          const delivIdx = Number(document.getElementById('kit-deliverer-select').value || 0);
+          const selectedDeliv = DELIVERERS[delivIdx] || DELIVERERS[0];
+          const obs = document.getElementById('kit-observations').value;
+
+          const deliveredItems = [];
+          KIT_DEFAULTS.forEach((item) => {
+            if (item.included) {
+              item.estado = 'Asignado';
+              deliveredItems.push({
+                tipo: item.slot,
+                pat: item.pat,
+                serie: item.serie,
+                detalle: item.detalle,
+                especificaciones: item.especificaciones,
+                color: item.color,
+                condicion: item.condicion
+              });
+            }
+          });
+          renderKitItems();
+
+          const actaId = `ACTA-2026-${String(Math.floor(100 + Math.random() * 900)).padStart(4, '0')}`;
+          saveDeliveryToDB({
+            acta: actaId,
+            fecha: '26/11/2026',
+            tipoEntrega: `Kit Completo (${deliveredItems.length} bienes)`,
+            responsable: selectedUser,
+            quienEntrega: selectedDeliv,
+            observaciones: obs,
+            items: deliveredItems
+          }, deliveredItems.length);
+
+          const actaLink = document.getElementById('kit-acta-link');
+          if (actaLink) actaLink.href = `../ficha-entrega/FichaEntrega.html?acta=${encodeURIComponent(actaId)}`;
+          document.getElementById('kit-confirmed-desc').textContent = `${deliveredItems.length} bienes cambiaron a ASIGNADO (${actaId}). Stock actualizado.`;
+          kitBanner.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

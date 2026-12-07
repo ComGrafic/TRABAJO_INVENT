@@ -1,0 +1,376 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public institutional profile and role status for an authenticated OCTA operator or administrator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "cargo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user1", "user2"]
+        },
+        "estado": {
+          "type": "string",
+          "enum": ["Aprobado", "Pendiente de aprobación"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "cargo", "role", "estado", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact details for a registered OCTA administrator or operator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dni": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "correo": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "celular": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "dni", "correo", "celular", "updatedAt"]
+    },
+    "AssetItem": {
+      "title": "AssetItem",
+      "description": "Patrimonial inventory asset record managed by OCTA.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["octa"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "pat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "serial": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "office": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Disponible", "Asignado", "Mantenimiento", "Dado de baja"]
+        },
+        "stock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "orgId", "name", "category", "pat", "serial", "office", "status", "stock", "minStock", "ownerUid", "updatedAt"]
+    },
+    "OfficeItem": {
+      "title": "OfficeItem",
+      "description": "Institutional office directory entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["octa"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "responsable": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "orgId", "name", "responsable", "location", "updatedAt"]
+    },
+    "DeliveryActa": {
+      "title": "DeliveryActa",
+      "description": "Permanent delivery acta record.",
+      "type": "object",
+      "properties": {
+        "acta": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["octa"]
+        },
+        "fecha": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "tipoEntrega": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "responsableName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "responsableDni": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "responsableOficina": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quienEntregaName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "observaciones": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "itemsCount": {
+          "type": "number"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["acta", "orgId", "fecha", "tipoEntrega", "responsableName", "responsableDni", "responsableOficina", "quienEntregaName", "observaciones", "itemsCount", "createdByUid", "createdAt"]
+    },
+    "AssetMovement": {
+      "title": "AssetMovement",
+      "description": "Ingress or egress movement record containing complete asset details, target office, and responsible person.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgId": {
+          "type": "string",
+          "enum": ["octa"]
+        },
+        "tipo": {
+          "type": "string",
+          "enum": ["Ingreso", "Egreso"]
+        },
+        "subtipo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fecha": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "documentoRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "assetCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "assetBrand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "assetModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "assetPat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "assetSerial": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cantidad": {
+          "type": "number"
+        },
+        "oficina": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "personaNombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "personaDni": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "observaciones": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orgId",
+        "tipo",
+        "subtipo",
+        "fecha",
+        "documentoRef",
+        "assetId",
+        "assetName",
+        "assetCategory",
+        "assetBrand",
+        "assetModel",
+        "assetPat",
+        "assetSerial",
+        "cantidad",
+        "oficina",
+        "personaNombre",
+        "personaDni",
+        "observaciones",
+        "createdByUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public role and approval status for authenticated users."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII contact data isolated per user."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetItem" },
+      "description": "Patrimonial assets managed in general inventory database."
+    },
+    "/offices/{officeId}": {
+      "schema": { "$ref": "#/entities/OfficeItem" },
+      "description": "Institutional offices."
+    },
+    "/deliveries/{actaId}": {
+      "schema": { "$ref": "#/entities/DeliveryActa" },
+      "description": "Permanent delivery actas."
+    },
+    "/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/AssetMovement" },
+      "description": "Ingress and egress asset movement records with full asset, office, and person details."
+    }
+  }
+}

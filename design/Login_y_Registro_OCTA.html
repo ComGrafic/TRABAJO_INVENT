@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login y Registro | OCTA Control Patrimonial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b370a573bffa5c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1A365D',
+        'alert-orange': '#EA580C',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'neutral-badge': '#475569',
+        'on-neutral-badge': '#FFFFFF',
+        'neutral-badge-container': '#E2E8F0',
+        'on-neutral-badge-container': '#1E293B',
+        'light-primary': '#1A365D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3C',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#455F88',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF1FF',
+        'light-on-tertiary-container': '#133057',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F3F7',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F4F3F7',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF9FD',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ADC7F7',
+        'dark-primary': '#ADC7F7',
+        'dark-on-primary': '#133057',
+        'dark-primary-container': '#1A365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#7F2B00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#92ACDA',
+        'dark-on-tertiary': '#001B3C',
+        'dark-tertiary-container': '#2D476F',
+        'dark-on-tertiary-container': '#D6E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#1A365D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <main class="min-h-screen w-full bg-light-surface flex flex-col items-center justify-center px-page-margin py-8">
+    <div class="w-full max-w-[430px] lg:max-w-[480px] flex flex-col gap-gutter-lg">
+      <!-- Logo OCTA centrado -->
+      <header class="flex flex-col items-center text-center gap-2">
+        <div class="bg-light-surface-container-lowest rounded-lg px-5 py-3 border border-light-outline-variant/40 shadow-sm inline-flex items-center justify-center">
+          
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Control de Inventario Patrimonial</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Inicia sesión o solicita acceso como Admin Operativo</p>
+        </div>
+      </header>
+
+      <!-- Tarjeta principal Login / Registro -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-5 lg:p-6 border border-light-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant/40" role="tablist" aria-label="Modo de acceso">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" class="py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">Ingresar</button>
+          <button id="tab-register" type="button" role="tab" aria-selected="false" class="py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Registrar Admin</button>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="auth-feedback" class="hidden rounded-md px-3.5 py-2.5 font-body text-body-sm flex items-start gap-2" role="alert">
+          <span id="auth-feedback-icon" class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+          <span id="auth-feedback-text"></span>
+        </div>
+
+        <!-- FORMULARIO LOGIN -->
+        <form id="login-form" onsubmit="return false;" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Correo electrónico</label>
+            <input id="login-email" type="email" required placeholder="correo@octa.pe" value="superadmin@octa.pe" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="login-pass" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Contraseña</label>
+            <div class="relative flex items-center">
+              <input id="login-pass" type="password" required placeholder="••••••••" value="OctaSuper2026!" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 pl-3.5 pr-11 py-2.5 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <button id="toggle-pass-btn" type="button" aria-label="Mostrar contraseña" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-login-submit" type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+            <span>Ingresar</span>
+          </button>
+
+          <!-- Accesos de prueba rápidos -->
+          <div class="pt-3 border-t border-light-outline-variant/40 flex flex-col gap-2">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Accesos configurados:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <button type="button" data-preset-email="superadmin@octa.pe" data-preset-pass="OctaSuper2026!" class="preset-btn px-2.5 py-2 rounded-md bg-light-primary-container/60 text-light-primary font-label text-label-sm text-left hover:bg-light-primary-container">
+                Super Admin
+              </button>
+              <button type="button" data-preset-email="operativo1@octa.pe" data-preset-pass="Operativo2026!" class="preset-btn px-2.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface font-label text-label-sm text-left hover:bg-light-surface-container">
+                Admin Op. 1
+              </button>
+              <button type="button" data-preset-email="operativo2@octa.pe" data-preset-pass="Operativo2026!" class="preset-btn px-2.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant/50 text-light-on-surface font-label text-label-sm text-left hover:bg-light-surface-container">
+                Admin Op. 2
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- FORMULARIO REGISTRO ADMIN OPERATIVO -->
+        <form id="register-form" onsubmit="return false;" class="hidden flex flex-col gap-gutter-sm">
+          <div class="rounded-md bg-warning-container/45 px-3 py-2 text-on-warning-container font-body text-body-sm">
+            El registro queda en estado <strong>Pendiente de aprobación</strong> hasta que el Super Admin lo autorice.
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="reg-dni" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">DNI</label>
+              <input id="reg-dni" type="text" required placeholder="45891203" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="reg-phone" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Celular</label>
+              <input id="reg-phone" type="tel" required placeholder="987 654 321" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="reg-names" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Nombres</label>
+              <input id="reg-names" type="text" required placeholder="Nombres" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="reg-last" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Apellidos</label>
+              <input id="reg-last" type="text" required placeholder="Apellidos" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="reg-email" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Correo electrónico</label>
+            <input id="reg-email" type="email" required placeholder="operativo@octa.pe" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="reg-cargo" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cargo</label>
+              <input id="reg-cargo" type="text" required placeholder="Encargado de Entregas" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="reg-pass" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Contraseña</label>
+              <input id="reg-pass" type="password" required placeholder="••••••••" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-body text-body-md text-light-on-surface">
+            </div>
+          </div>
+
+          <button id="btn-register-submit" type="submit" class="mt-1 w-full py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            <span>Solicitar Registro</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULT_ADMINS = [
+        { dni: '44556677', nombres: 'Luis', apellidos: 'Torres Vega', correo: 'operativo1@octa.pe', celular: '991 112 233', cargo: 'Admin Operativo 1', pass: 'Operativo2026!', estado: 'Aprobado' },
+        { dni: '44889900', nombres: 'Andrea', apellidos: 'Quispe Mora', correo: 'operativo2@octa.pe', celular: '994 556 677', cargo: 'Admin Operativo 2', pass: 'Operativo2026!', estado: 'Aprobado' },
+        { dni: '47221109', nombres: 'Diego', apellidos: 'Salazar Ruiz', correo: 'd.salazar@octa.pe', celular: '985 321 654', cargo: 'Asistente de Entregas', pass: 'Octa2026!', estado: 'Pendiente de aprobación' }
+      ];
+
+      function getAdmins() {
+        try {
+          const raw = localStorage.getItem('patrimonio_admins_db');
+          if (raw) return JSON.parse(raw);
+          localStorage.setItem('patrimonio_admins_db', JSON.stringify(DEFAULT_ADMINS));
+        } catch (e) {}
+        return DEFAULT_ADMINS;
+      }
+
+      function saveAdmins(list) {
+        try { localStorage.setItem('patrimonio_admins_db', JSON.stringify(list)); } catch (e) {}
+      }
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const feedback = document.getElementById('auth-feedback');
+      const feedbackIcon = document.getElementById('auth-feedback-icon');
+      const feedbackText = document.getElementById('auth-feedback-text');
+
+      function showFeedback(msg, kind) {
+        feedback.classList.remove('hidden', 'bg-light-error-container', 'text-light-on-error-container', 'bg-success-container', 'text-on-success-container', 'bg-warning-container', 'text-on-warning-container');
+        if (kind === 'error') {
+          feedback.classList.add('bg-light-error-container', 'text-light-on-error-container');
+          feedbackIcon.textContent = 'error';
+        } else if (kind === 'warning') {
+          feedback.classList.add('bg-warning-container', 'text-on-warning-container');
+          feedbackIcon.textContent = 'hourglass_top';
+        } else {
+          feedback.classList.add('bg-success-container', 'text-on-success-container');
+          feedbackIcon.textContent = 'check_circle';
+        }
+        feedbackText.textContent = msg;
+      }
+
+      tabLogin.addEventListener('click', () => {
+        tabLogin.className = 'py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+        tabRegister.className = 'py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        feedback.classList.add('hidden');
+      });
+
+      tabRegister.addEventListener('click', () => {
+        tabRegister.className = 'py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+        tabLogin.className = 'py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        feedback.classList.add('hidden');
+      });
+
+      const passInput = document.getElementById('login-pass');
+      const togglePass = document.getElementById('toggle-pass-btn');
+      if (togglePass && passInput) {
+        togglePass.addEventListener('click', () => {
+          const isPass = passInput.type === 'password';
+          passInput.type = isPass ? 'text' : 'password';
+          togglePass.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('login-email').value = btn.getAttribute('data-preset-email');
+          document.getElementById('login-pass').value = btn.getAttribute('data-preset-pass');
+        });
+      });
+
+      loginForm.addEventListener('submit', () => {
+        const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+        const pass = document.getElementById('login-pass').value || '';
+
+        if (email === 'superadmin@octa.pe' && pass === 'OctaSuper2026!') {
+          try {
+            localStorage.setItem('patrimonio_role', 'admin');
+            localStorage.setItem('patrimonio_user_name', 'Super Admin');
+          } catch (e) {}
+          window.location.href = '../inicio-dashboard/InicioDashboard.html';
+          return;
+        }
+
+        const admins = getAdmins();
+        const found = admins.find((a) => (a.correo || '').toLowerCase() === email);
+        if (!found || found.pass !== pass) {
+          showFeedback('Correo o contraseña incorrectos.', 'error');
+          return;
+        }
+        if (found.estado !== 'Aprobado') {
+          showFeedback('Tu cuenta está en estado "Pendiente de aprobación". Solo el Super Admin puede aprobar tu ingreso.', 'warning');
+          return;
+        }
+
+        const roleKey = email === 'operativo2@octa.pe' ? 'user2' : 'user1';
+        try {
+          localStorage.setItem('patrimonio_role', roleKey);
+          localStorage.setItem('patrimonio_user_name', `${found.nombres} ${found.apellidos}`);
+        } catch (e) {}
+        window.location.href = '../inicio-dashboard/InicioDashboard.html';
+      });
+
+      registerForm.addEventListener('submit', () => {
+        const dni = document.getElementById('reg-dni').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const nombres = document.getElementById('reg-names').value.trim();
+        const apellidos = document.getElementById('reg-last').value.trim();
+        const correo = document.getElementById('reg-email').value.trim().toLowerCase();
+        const cargo = document.getElementById('reg-cargo').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+
+        if (!dni || !nombres || !apellidos || !correo || !pass) {
+          showFeedback('Completa todos los campos obligatorios.', 'error');
+          return;
+        }
+        const admins = getAdmins();
+        admins.push({ dni, nombres, apellidos, correo, celular: phone, cargo, pass, estado: 'Pendiente de aprobación' });
+        saveAdmins(admins);
+        registerForm.reset();
+        showFeedback('Registro enviado en estado "Pendiente de aprobación". Un Super Admin debe aprobarlo antes de que puedas ingresar.', 'warning');
+      });
+    })();
+  </script>
+
+
+</body></html>

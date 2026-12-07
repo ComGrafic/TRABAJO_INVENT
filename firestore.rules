@@ -1,0 +1,321 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'aresxertec@gmail.com';
+    }
+
+    function userProfileExists(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function userProfileExistsAfter(uid) {
+      return existsAfter(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function getUserProfile(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        isBootstrapAdmin() ||
+        (userProfileExists(request.auth.uid) &&
+          getUserProfile(request.auth.uid).role == 'admin' &&
+          getUserProfile(request.auth.uid).estado == 'Aprobado')
+      );
+    }
+
+    function isApprovedOperativo() {
+      return isVerifiedUser() &&
+        userProfileExists(request.auth.uid) &&
+        getUserProfile(request.auth.uid).estado == 'Aprobado';
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'cargo', 'role', 'estado', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'cargo', 'role', 'estado', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.cargo is string && data.cargo.size() >= 1 && data.cargo.size() <= 80 &&
+        data.role in ['admin', 'user1', 'user2'] &&
+        data.estado in ['Aprobado', 'Pendiente de aprobación'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'dni', 'correo', 'celular', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'dni', 'correo', 'celular', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.dni is string && data.dni.size() <= 20 &&
+        data.correo is string && data.correo.size() >= 3 && data.correo.size() <= 160 &&
+        data.celular is string && data.celular.size() <= 30 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAsset(data) {
+      return data.keys().hasAll(['id', 'orgId', 'name', 'category', 'pat', 'serial', 'office', 'status', 'stock', 'minStock', 'ownerUid', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'orgId', 'name', 'category', 'pat', 'serial', 'office', 'status', 'stock', 'minStock', 'notes', 'ownerUid', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.orgId == 'octa' &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.pat is string && data.pat.size() >= 1 && data.pat.size() <= 60 &&
+        data.serial is string && data.serial.size() >= 1 && data.serial.size() <= 80 &&
+        data.office is string && data.office.size() >= 1 && data.office.size() <= 80 &&
+        data.status in ['Disponible', 'Asignado', 'Mantenimiento', 'Dado de baja'] &&
+        data.stock is number && data.stock >= 0 && data.stock <= 100000 &&
+        data.minStock is number && data.minStock >= 0 && data.minStock <= 10000 &&
+        (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 1000)) &&
+        isValidId(data.ownerUid) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOffice(data) {
+      return data.keys().hasAll(['id', 'orgId', 'name', 'responsable', 'location', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'orgId', 'name', 'responsable', 'location', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.orgId == 'octa' &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.responsable is string && data.responsable.size() >= 1 && data.responsable.size() <= 120 &&
+        data.location is string && data.location.size() >= 1 && data.location.size() <= 120 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDelivery(data) {
+      return data.keys().hasAll(['acta', 'orgId', 'fecha', 'tipoEntrega', 'responsableName', 'responsableDni', 'responsableOficina', 'quienEntregaName', 'observaciones', 'itemsCount', 'createdByUid', 'createdAt']) &&
+        data.keys().hasOnly(['acta', 'orgId', 'fecha', 'tipoEntrega', 'responsableName', 'responsableDni', 'responsableOficina', 'quienEntregaName', 'observaciones', 'itemsCount', 'createdByUid', 'createdAt']) &&
+        isValidId(data.acta) &&
+        data.orgId == 'octa' &&
+        data.fecha is string && data.fecha.size() >= 1 && data.fecha.size() <= 32 &&
+        data.tipoEntrega is string && data.tipoEntrega.size() >= 1 && data.tipoEntrega.size() <= 80 &&
+        data.responsableName is string && data.responsableName.size() >= 1 && data.responsableName.size() <= 140 &&
+        data.responsableDni is string && data.responsableDni.size() <= 20 &&
+        data.responsableOficina is string && data.responsableOficina.size() >= 1 && data.responsableOficina.size() <= 80 &&
+        data.quienEntregaName is string && data.quienEntregaName.size() >= 1 && data.quienEntregaName.size() <= 140 &&
+        data.observaciones is string && data.observaciones.size() <= 1000 &&
+        data.itemsCount is number && data.itemsCount >= 1 && data.itemsCount <= 50 &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMovement(data) {
+      return data.keys().hasAll([
+          'id', 'orgId', 'tipo', 'subtipo', 'fecha', 'documentoRef',
+          'assetId', 'assetName', 'assetCategory', 'assetBrand', 'assetModel',
+          'assetPat', 'assetSerial', 'cantidad', 'oficina', 'personaNombre',
+          'personaDni', 'observaciones', 'createdByUid', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'orgId', 'tipo', 'subtipo', 'fecha', 'documentoRef',
+          'assetId', 'assetName', 'assetCategory', 'assetBrand', 'assetModel',
+          'assetPat', 'assetSerial', 'cantidad', 'oficina', 'personaNombre',
+          'personaDni', 'observaciones', 'createdByUid', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.orgId == 'octa' &&
+        data.tipo in ['Ingreso', 'Egreso'] &&
+        data.subtipo is string && data.subtipo.size() >= 1 && data.subtipo.size() <= 80 &&
+        data.fecha is string && data.fecha.size() >= 1 && data.fecha.size() <= 32 &&
+        data.documentoRef is string && data.documentoRef.size() >= 1 && data.documentoRef.size() <= 60 &&
+        isValidId(data.assetId) &&
+        data.assetName is string && data.assetName.size() >= 1 && data.assetName.size() <= 140 &&
+        data.assetCategory is string && data.assetCategory.size() >= 1 && data.assetCategory.size() <= 60 &&
+        data.assetBrand is string && data.assetBrand.size() >= 1 && data.assetBrand.size() <= 80 &&
+        data.assetModel is string && data.assetModel.size() >= 1 && data.assetModel.size() <= 80 &&
+        data.assetPat is string && data.assetPat.size() >= 1 && data.assetPat.size() <= 60 &&
+        data.assetSerial is string && data.assetSerial.size() >= 1 && data.assetSerial.size() <= 80 &&
+        data.cantidad is number && data.cantidad >= 1 && data.cantidad <= 10000 &&
+        data.oficina is string && data.oficina.size() >= 1 && data.oficina.size() <= 80 &&
+        data.personaNombre is string && data.personaNombre.size() >= 1 && data.personaNombre.size() <= 140 &&
+        data.personaDni is string && data.personaDni.size() <= 20 &&
+        data.observaciones is string && data.observaciones.size() <= 1000 &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.uid == request.auth.uid);
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (isBootstrapAdmin() && incoming().role == 'admin' && incoming().estado == 'Aprobado') ||
+          (!isBootstrapAdmin() && incoming().role == 'user1' && incoming().estado == 'Pendiente de aprobación')
+        );
+
+      allow update: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'cargo', 'role', 'estado', 'updatedAt'])) ||
+          (isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().estado == existing().estado &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'cargo', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'info' && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isAdmin() || (isOwner(userId) && resource.data.uid == request.auth.uid));
+
+        allow create: if isValidId(userId) &&
+          docId == 'info' &&
+          (isOwner(userId) || isAdmin()) &&
+          (userProfileExists(userId) || userProfileExistsAfter(userId)) &&
+          isValidPrivateInfo(incoming()) &&
+          incoming().uid == userId &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) &&
+          docId == 'info' &&
+          (isOwner(userId) || isAdmin()) &&
+          userProfileExists(userId) &&
+          isValidPrivateInfo(incoming()) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['dni', 'correo', 'celular', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isAdmin();
+      }
+    }
+
+    match /assets/{assetId} {
+      allow get: if isValidId(assetId) && (isAdmin() || isApprovedOperativo());
+      allow list: if (isAdmin() || isApprovedOperativo()) && resource.data.orgId == 'octa';
+
+      allow create: if isValidId(assetId) &&
+        isAdmin() &&
+        isValidAsset(incoming()) &&
+        incoming().id == assetId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(assetId) &&
+        isVerifiedUser() &&
+        isValidAsset(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().orgId == existing().orgId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'pat', 'serial', 'office', 'status', 'stock', 'minStock', 'notes', 'updatedAt'])) ||
+          (isApprovedOperativo() &&
+            existing().status != 'Dado de baja' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['office', 'status', 'stock', 'notes', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(assetId) && isAdmin();
+    }
+
+    match /offices/{officeId} {
+      allow get: if isValidId(officeId) && (isAdmin() || isApprovedOperativo());
+      allow list: if (isAdmin() || isApprovedOperativo()) && resource.data.orgId == 'octa';
+
+      allow create: if isValidId(officeId) &&
+        isAdmin() &&
+        isValidOffice(incoming()) &&
+        incoming().id == officeId &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(officeId) &&
+        isAdmin() &&
+        isValidOffice(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().orgId == existing().orgId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'responsable', 'location', 'updatedAt']);
+
+      allow delete: if isValidId(officeId) && isAdmin();
+    }
+
+    match /deliveries/{actaId} {
+      allow get: if isValidId(actaId) && (isAdmin() || isApprovedOperativo());
+      allow list: if (isAdmin() || isApprovedOperativo()) && resource.data.orgId == 'octa';
+
+      allow create: if isValidId(actaId) &&
+        (isAdmin() || isApprovedOperativo()) &&
+        isValidDelivery(incoming()) &&
+        incoming().acta == actaId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update: if isValidId(actaId) &&
+        isAdmin() &&
+        isValidDelivery(incoming()) &&
+        incoming().acta == existing().acta &&
+        incoming().orgId == existing().orgId &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['observaciones']);
+
+      allow delete: if isValidId(actaId) && isAdmin();
+    }
+
+    match /movements/{movementId} {
+      allow get: if isValidId(movementId) && (isAdmin() || isApprovedOperativo());
+      allow list: if (isAdmin() || isApprovedOperativo()) && resource.data.orgId == 'octa';
+
+      allow create: if isValidId(movementId) &&
+        (isAdmin() || isApprovedOperativo()) &&
+        isValidMovement(incoming()) &&
+        incoming().id == movementId &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update: if isValidId(movementId) &&
+        isAdmin() &&
+        isValidMovement(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().orgId == existing().orgId &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['observaciones']);
+
+      allow delete: if isValidId(movementId) && isAdmin();
+    }
+  }
+}

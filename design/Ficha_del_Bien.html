@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha del Bien | Patrimonio Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b370a573bffa5c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1A365D',
+        'alert-orange': '#EA580C',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'neutral-badge': '#475569',
+        'on-neutral-badge': '#FFFFFF',
+        'neutral-badge-container': '#E2E8F0',
+        'on-neutral-badge-container': '#1E293B',
+        'light-primary': '#1A365D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3C',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#455F88',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF1FF',
+        'light-on-tertiary-container': '#133057',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F3F7',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F4F3F7',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF9FD',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ADC7F7',
+        'dark-primary': '#ADC7F7',
+        'dark-on-primary': '#133057',
+        'dark-primary-container': '#1A365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#7F2B00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#92ACDA',
+        'dark-on-tertiary': '#001B3C',
+        'dark-tertiary-container': '#2D476F',
+        'dark-on-tertiary-container': '#D6E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#1A365D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full bg-light-surface lg:flex">
+    <aside aria-label="Menú lateral" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant/50 lg:sticky lg:top-0 lg:min-h-screen p-4 justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxf7Vsq7-SV9Yl_LBByYDDtWmQllPV9ZSHvuTjHq1jr1deN38iusAhZI2OTrsk4C4s3vFol5pSsJ4TKLEqG_dRD9WnKNmor1onPd1uKlFSBwbJDxscx_l-h_cBdHMgL15Vmj2eqsJNaAtlf4VyuVn8CABVd-5H2anyzt0Pc0r-Pk_PNX6ANM6udBuH0miAzbAXjwM1obgKeYZf16FPDJfZMW5q82strGmVp3VX_MXLAUWJWw" alt="Logo OCTA" class="h-8 w-auto object-contain" data-stitch-original-src="dcaf8c44a1cb7077===../../images/octa_logo.jpg">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Patrimonio</span>
+        </div>
+        <nav aria-label="Navegación PC" class="flex flex-col gap-1">
+          <a href="../inicio-dashboard/InicioDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">home</span><span>Inicio</span></a>
+          <a href="../inventario/Inventario.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary-container/70 text-light-primary font-label text-label-md"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">inventory_2</span><span>Inventario</span></a>
+          <a href="../escanear/Escanear.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span>Escanear</span></a>
+          <a href="../entrega-bienes/EntregaBienes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">assignment_ind</span><span>Entregas</span></a>
+          <a href="../oficinas/Oficinas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">apartment</span><span>Oficinas</span></a>
+          <a href="../usuarios-responsables/UsuariosResponsables.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">group</span><span>Usuarios</span></a>
+          <a href="../historial-entregas/HistorialEntregas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">history</span><span>Historial</span></a>
+          <a data-admin-only="true" href="../historial-entregas/HistorialEntregas.html?export=1" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-success hover:bg-success-container/40 font-label text-label-md"><span class="material-symbols-outlined text-[20px]">table_view</span><span>Exportar Excel</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+      <div class="min-h-screen w-full max-w-[430px] lg:max-w-[1200px] mx-auto bg-light-surface relative pb-28 lg:pb-10">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest px-page-margin pt-3.5 pb-3 border-b border-light-outline-variant/40 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <a href="../inventario/Inventario.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver al inventario" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/40 hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ficha del Bien</h1>
+        </div>
+
+        <span id="role-badge" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Admin</span>
+      </div>
+
+      <!-- Selector rápido de ficha por tipo de bien -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar" role="group" aria-label="Tipo de bien">
+        <button type="button" data-asset-type="CPU" class="type-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">CPU</button>
+        <button type="button" data-asset-type="Monitor" class="type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap">Monitor</button>
+        <button type="button" data-asset-type="UPS" class="type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap">UPS</button>
+        <button type="button" data-asset-type="Impresora" class="type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap">Impresora</button>
+        <button type="button" data-asset-type="Escritorio" class="type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap">Escritorio</button>
+        <button type="button" data-asset-type="Silla" class="type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap">Silla</button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <!-- Foto grande + Botón cambiar foto + Código patrimonial y código de barras -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/40 shadow-sm overflow-hidden">
+        <div class="relative aspect-[4/3] w-full bg-light-surface-container-low overflow-hidden">
+          <img id="ficha-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrCQei9ET1tpAvnZBs6jPG6R_-czhGF7lglCITvze0KTf7kXDz63bU5PPttXTbMvYWcexV8TSKxmNXJPfzvSpMIg4V_G7DLDDEZ1ewB07HVQ985vvPMhqNwlc5MdrEioDOzTjuCI9pEAV-0KrTKV5bnOnDwIIvC-7y1QRpwuk-aPLcH15Z2-bTlHgPJTbRgNWCTI4ZF-0HmeK6c0KEXWLkWih6HM3pci_J965ubPoqb-gVimyke-BPgwnA" alt="Fotografía del bien patrimonial" class="w-full h-full object-cover" data-stitch-original-src="9ec920ebd52cf314===../../images/asset_cpu_dell.jpg">
+          <div class="absolute top-3 right-3">
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="ficha-status" data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Disponible</span>
+            </span>
+          </div>
+
+          <button data-admin-only="true" type="button" class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-primary shadow-md border border-light-outline-variant/40 hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Agregar / cambiar foto</span>
+          </button>
+        </div>
+
+        <div class="p-4 flex flex-col gap-gutter-md">
+          <div>
+            <span id="ficha-cat-stock" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU · Stock disponible: 6 uds.</span>
+            <h2 id="ficha-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">CPU Dell OptiPlex 7010</h2>
+          </div>
+
+          <!-- Código patrimonial y código de barras -->
+          <div class="bg-light-surface-container-low rounded-md p-3 border border-light-outline-variant/40 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Código Patrimonial</p>
+              <p id="ficha-pat-main" data-design-text-token="title-md" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">PAT-2025-0142</p>
+            </div>
+            <div class="flex flex-col items-center bg-light-surface-container-lowest px-3 py-1.5 rounded-sm border border-light-outline-variant/40" aria-label="Código de barras">
+              <svg width="116" height="32" viewBox="0 0 116 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <rect x="2" y="2" width="3" height="28" fill="#1A1C1E"></rect>
+                <rect x="7" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="11" y="2" width="4" height="28" fill="#1A1C1E"></rect>
+                <rect x="18" y="2" width="2" height="28" fill="#1A1C1E"></rect>
+                <rect x="22" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="26" y="2" width="3.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="33" y="2" width="2" height="28" fill="#1A1C1E"></rect>
+                <rect x="37" y="2" width="4" height="28" fill="#1A1C1E"></rect>
+                <rect x="44" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="48" y="2" width="3" height="28" fill="#1A1C1E"></rect>
+                <rect x="54" y="2" width="2" height="28" fill="#1A1C1E"></rect>
+                <rect x="59" y="2" width="4" height="28" fill="#1A1C1E"></rect>
+                <rect x="66" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="70" y="2" width="3" height="28" fill="#1A1C1E"></rect>
+                <rect x="76" y="2" width="2" height="28" fill="#1A1C1E"></rect>
+                <rect x="81" y="2" width="3.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="88" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="92" y="2" width="4" height="28" fill="#1A1C1E"></rect>
+                <rect x="99" y="2" width="2" height="28" fill="#1A1C1E"></rect>
+                <rect x="104" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+                <rect x="108" y="2" width="3" height="28" fill="#1A1C1E"></rect>
+                <rect x="113" y="2" width="1.5" height="28" fill="#1A1C1E"></rect>
+              </svg>
+              <span id="ficha-pat-bar" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">PAT-2025-0142</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botones de acción (con control de permisos por rol) -->
+      <section aria-label="Acciones del bien" class="flex flex-col gap-gutter-sm">
+        <!-- Entregar Bien / Registrar Entrega (Permitido para Admin, Usuario 1 y Usuario 2) -->
+        <!-- COMPONENT: button-with-icon -->
+        <a id="btn-deliver-asset" href="../entrega-bienes/EntregaBienes.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_ind</span>
+          <span id="btn-deliver-label" data-design-text-token="label-lg" class="font-label text-label-lg">Entregar Bien</span>
+        </a>
+
+        <!-- Acciones Solo Admin: Editar, Agregar Stock, Modificar Stock, Eliminar -->
+        <div data-admin-only="true" class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../agregar-editar-bien/AgregarEditarBien.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/70 shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Editar Bien</span>
+          </a>
+
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/70 shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Agregar Stock</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/70 shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Modificar Stock</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 shadow-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Eliminar</span>
+          </button>
+        </div>
+
+        <button data-admin-only="true" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/70 shadow-sm hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Ver Historial</span>
+        </button>
+      </section>
+
+      <!-- Datos generales (Oficina actual: solo nombre de oficina, SIN mapa) -->
+      <section aria-labelledby="datos-generales-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <h3 id="datos-generales-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Datos del bien</h3>
+
+        <dl class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-md">
+          <div>
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Marca</dt>
+            <dd id="ficha-brand" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dell</dd>
+          </div>
+          <div>
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Modelo</dt>
+            <dd id="ficha-model" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">OptiPlex 7010 SFF</dd>
+          </div>
+          <div>
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">N° de Serie</dt>
+            <dd id="ficha-serial" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">DL7010X992A</dd>
+          </div>
+          <div>
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Código Patrimonial</dt>
+            <dd id="ficha-pat" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">PAT-2025-0142</dd>
+          </div>
+          <div class="col-span-2">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Oficina actual</dt>
+            <dd class="flex items-center gap-1.5 pt-0.5">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">apartment</span>
+              <span id="ficha-office" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Administración</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Especificaciones técnicas por tipo de bien -->
+      <section aria-labelledby="specs-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-primary/25 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm pb-2 border-b border-light-outline-variant/40">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container/60 text-light-primary">
+            <span id="specs-icon" class="material-symbols-outlined text-[18px]">memory</span>
+          </span>
+          <h3 id="specs-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Especificaciones técnicas · CPU</h3>
+        </div>
+
+        <div id="specs-list" class="flex flex-wrap gap-gutter-sm">
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">Procesador: Intel Core i7-13700</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">RAM: 16 GB DDR4</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">Disco: 512 GB NVMe SSD</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">Video: Intel UHD 770</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">Placa: Dell OEM Q670</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-primary-container/60 text-light-primary font-label text-label-sm">SO: Windows 11 Pro</span>
+          <span class="px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">4x USB 3.2 · 2x DisplayPort · RJ-45</span>
+        </div>
+      </section>
+
+      <!-- Campo grande de Observaciones + Botón agregar/cambiar fotografía -->
+      <section aria-labelledby="observaciones-heading" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="observaciones-input" id="observaciones-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Observaciones</label>
+          <textarea id="observaciones-input" rows="4" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 p-3 font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">Equipo verificado en recepción técnica. Incluye cable de poder original y kit de teclado/mouse USB en caja sellada.</textarea>
+        </div>
+
+        <button data-admin-only="true" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant/70 hover:bg-light-surface-container active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_a_photo</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Agregar / cambiar fotografía del bien</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (4 tabs, móvil) -->
+    <nav aria-label="Navegación principal" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../inicio-dashboard/InicioDashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">home</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../inventario/Inventario.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full bg-light-primary-container/60">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">inventory_2</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inventario</span>
+          </a>
+        </li>
+        <li>
+          <a href="../escanear/Escanear.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Escanear</span>
+          </a>
+        </li>
+        <li>
+          <a href="../oficinas/Oficinas.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">apartment</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Oficinas</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="9ec920ebd52cf314===../../images/asset_cpu_dell.jpg|||3ffb7f071700a5b0===../../images/asset_monitor_lg.jpg|||e9f0f914674484bc===../../images/asset_ups_apc.jpg|||d1d557265f9a6b4a===../../images/asset_impresora.jpg|||a8175413fba7951a===../../images/asset_escritorio.jpg|||6ecd76b346cbc4c9===../../images/asset_silla_ergo.jpg">
+    (function () {
+      const DATA = {
+        CPU: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCQei9ET1tpAvnZBs6jPG6R_-czhGF7lglCITvze0KTf7kXDz63bU5PPttXTbMvYWcexV8TSKxmNXJPfzvSpMIg4V_G7DLDDEZ1ewB07HVQ985vvPMhqNwlc5MdrEioDOzTjuCI9pEAV-0KrTKV5bnOnDwIIvC-7y1QRpwuk-aPLcH15Z2-bTlHgPJTbRgNWCTI4ZF-0HmeK6c0KEXWLkWih6HM3pci_J965ubPoqb-gVimyke-BPgwnA',
+          catStock: 'CPU · Stock disponible: 6 uds.',
+          title: 'CPU Dell OptiPlex 7010',
+          brand: 'Dell',
+          model: 'OptiPlex 7010 SFF',
+          serial: 'DL7010X992A',
+          pat: 'PAT-2025-0142',
+          office: 'Administración',
+          icon: 'memory',
+          specsTitle: 'Especificaciones técnicas · CPU',
+          specs: [
+            ['Procesador', 'Intel Core i7-13700 (16 núcleos)'],
+            ['Memoria RAM', '16 GB DDR4 3200 MHz'],
+            ['Disco Duro / SSD', '512 GB NVMe M.2 SSD'],
+            ['Tarjeta de Video', 'Intel UHD Graphics 770'],
+            ['Placa Madre', 'Dell OEM Q670 Chipset'],
+            ['Sistema Operativo', 'Windows 11 Pro 64-bit'],
+            ['Otros componentes', '4x USB 3.2, 2x DisplayPort, RJ-45 Gigabit']
+          ]
+        },
+        Monitor: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAL_u0lbXLAa4EcVsduIDc3gEIgBMwOuqGJuVT6ZQ1b7HJCQ0sLnjWK1xmvoEgW2IjOFocYR3-bEnuuIjNLVwPs6heFRA6no47e1wyWM-3lzXwgs-qwblmVmNqDTTwPW10OeEjkTxOfuJhiLbFdebfBeVPlWsASbST7tJBO1MC87D2etex3QeE9ahziwPX3k8fRr-_COTRuf6kjsZctiv17_XaBcNS8e_leEBojcVgSBp10Zi1ukj6kzKjm',
+          catStock: 'Monitor · Stock: 1 ud.',
+          title: 'Monitor LG 27" IPS 27MP400',
+          brand: 'LG',
+          model: '27MP400-B',
+          serial: 'LG27MP400881',
+          pat: 'PAT-2025-0089',
+          office: 'Contabilidad',
+          icon: 'desktop_windows',
+          specsTitle: 'Especificaciones técnicas · Monitor',
+          specs: [
+            ['Tamaño en pulgadas', '27 pulgadas'],
+            ['Tipo de pantalla', 'IPS Antirreflejo'],
+            ['Resolución', '1920 x 1080 (Full HD)'],
+            ['Puertos', 'HDMI / VGA'],
+            ['N° de Serie', 'LG27MP400881'],
+            ['Código Patrimonial', 'PAT-2025-0089']
+          ]
+        },
+        UPS: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCN5tpGHMQcbdjy3_u7_PUti7s7Tp8KcuO6PRlTuVDmihN5KZ0M9ppTvKI7po_Et4C4vI80Fy3UbsPXJV02hylTjWaWNhN_LKTraUkd4ymxDsl607c8uoLVHKv8Ld8zufNK89Hn7jUMc3bRbDMB8g4n_gRheWO6XVnQp8UNvoq4Ti0NFQbxeSUpUh2HygiC4VhyDA6E_-UFCbExJVfs9FCn0b0rzRTQyKLtvFhSdv_zNgM1GSlVfdA',
+          catStock: 'UPS · Stock: 2 uds.',
+          title: 'UPS APC Back-UPS 1200VA',
+          brand: 'APC',
+          model: 'BX1200MI',
+          serial: 'APC1200BX772',
+          pat: 'PAT-2024-0881',
+          office: 'Supervisión',
+          icon: 'battery_charging_full',
+          specsTitle: 'Especificaciones técnicas · UPS',
+          specs: [
+            ['Capacidad / VA', '1200 VA / 650 W'],
+            ['Batería', 'Plomo-ácido sellada 12V 9Ah'],
+            ['Tiempo de respaldo', '25 minutos (carga media)'],
+            ['N° de Serie', 'APC1200BX772'],
+            ['Código Patrimonial', 'PAT-2024-0881']
+          ]
+        },
+        Impresora: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAKTEyAH-pPp7e6AVJa4jzEKHht4JicyyFsTi5kCWQhSEgPXVzgQAMy-V730FUZbCu5uyEEJ_WoRTvIC6k8PldkPZKM3fz7GQ9gN-WRo0O_BtdEPBk7RiCQf3VH2b0lCE5yzzu0ODChZzijFVd6I-TM9kK-WlIkEYVbndkkHp6qOBDkSV0MhRuaK0RH1tJ5razFZM6GKLBJebH6623o1g25zKclk9X7Ptw4HW6CA2ZdKC7cx5j0l94NI8Q',
+          catStock: 'Impresora · Stock: 3 uds.',
+          title: 'Impresora HP LaserJet M404',
+          brand: 'HP',
+          model: 'LaserJet Pro M404dn',
+          serial: 'HPM404DN009',
+          pat: 'PAT-2022-0118',
+          office: 'Logística',
+          icon: 'print',
+          specsTitle: 'Especificaciones técnicas · Impresora',
+          specs: [
+            ['Tipo', 'Láser monocromática'],
+            ['Conectividad', 'USB / Red Ethernet'],
+            ['N° de Serie', 'HPM404DN009'],
+            ['Código Patrimonial', 'PAT-2022-0118']
+          ]
+        },
+        Escritorio: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDD8of_fxqg68HCPbBL_fFSwR_D8gfpMqlnGZj7690vQRM5Pn7blK3mzxZNbQaB0Zdj4PDF0F3UR7FugZFewBFJ8T2LYiHcaqkQjaPcykkpSnSMm3mo5GkWI_EP4Hc9Psdjz3XMpJzB9o8CjOnqGvq1iK1NyG_4RYG8hSwFf2x7dHzwSAXESZzUEDK1SdLpVRLDcnajvFBUzV7JQ8syAsUOw2SgCpxGpxHjNpPgJeIYDhwMz8oOC49d71ot',
+          catStock: 'Escritorio · Stock: 8 uds.',
+          title: 'Escritorio Ejecutivo Roble 150cm',
+          brand: 'Mobiliario Pro',
+          model: 'Ejecutivo 150',
+          serial: 'ESC-RB-1504',
+          pat: 'PAT-2024-0514',
+          office: 'Administración',
+          icon: 'desk',
+          specsTitle: 'Especificaciones técnicas · Escritorio',
+          specs: [
+            ['Código Patrimonial', 'PAT-2024-0514'],
+            ['Color del escritorio', 'Roble natural / Negro mate'],
+            ['Dimensiones (L x A x H)', '150 x 70 x 75 cm'],
+            ['Material', 'Melamina 25mm y acero']
+          ]
+        },
+        Silla: {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCHE_V1bYsf2ru936ynIavMwEYDDWv_cn6DoyUHk9qFOjSXhxkzjZ5zqAwtv-kxR0IhmRDqEtI7S4k2sJF9Jq0B8B-BkdSir1CIrGdqvbuZDyM-3EljCapUw6c_J_H2rNjaRtyXPfCUA1U4M98XjObKCO0jFjQ-JfGf76SLJAVSXpQt_iOzoolF06X1NPiUwkJzQ9OELXpwQOXkeSPtDU2KeS0OWKoZXWjwuK_6CyvavMwurW9qmX5_L1M_',
+          catStock: 'Silla · Stock: 3 uds.',
+          title: 'Silla Ergonómica Mesh Pro',
+          brand: 'ErgoOffice',
+          model: 'Mesh Pro X2',
+          serial: 'SIL-MP-0390',
+          pat: 'PAT-2024-0390',
+          office: 'Contabilidad',
+          icon: 'chair',
+          specsTitle: 'Especificaciones técnicas · Silla',
+          specs: [
+            ['Código Patrimonial', 'PAT-2024-0390'],
+            ['Color de la silla', 'Negro'],
+            ['Tipo', 'Silla'],
+            ['Material', 'Silla Giratoria (malla y metal)']
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll('.type-tab');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-asset-type');
+          const item = DATA[key];
+          if (!item) return;
+
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.className = active
+              ? 'type-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap'
+              : 'type-tab px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm whitespace-nowrap';
+          });
+
+          document.getElementById('ficha-photo').src = item.photo;
+          document.getElementById('ficha-cat-stock').textContent = item.catStock;
+          document.getElementById('ficha-title').textContent = item.title;
+          document.getElementById('ficha-brand').textContent = item.brand;
+          document.getElementById('ficha-model').textContent = item.model;
+          document.getElementById('ficha-serial').textContent = item.serial;
+          document.getElementById('ficha-pat').textContent = item.pat;
+          document.getElementById('ficha-pat-main').textContent = item.pat;
+          document.getElementById('ficha-pat-bar').textContent = item.pat;
+          document.getElementById('ficha-office').textContent = item.office;
+          document.getElementById('specs-icon').textContent = item.icon;
+          document.getElementById('specs-heading').textContent = item.specsTitle;
+
+          const list = document.getElementById('specs-list');
+          list.innerHTML = item.specs.map(([k, v], idx) => `
+            <div class="flex items-baseline justify-between gap-gutter-md ${idx === 0 ? 'pt-1' : 'pt-2'}">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant shrink-0">${k}</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-right">${v}</dd>
+            </div>
+          `).join('');
+        });
+      });
+
+      let role = 'admin';
+      try { role = localStorage.getItem('patrimonio_role') || 'admin'; } catch (e) {}
+      const roleBadge = document.getElementById('role-badge');
+      if (roleBadge) {
+        roleBadge.textContent = role === 'admin' ? 'Admin' : (role === 'user1' ? 'Usuario 1' : 'Usuario 2');
+      }
+      if (role !== 'admin') {
+        document.querySelectorAll('[data-admin-only]').forEach((el) => el.classList.add('hidden'));
+        const deliverLabel = document.getElementById('btn-deliver-label');
+        if (deliverLabel) deliverLabel.textContent = 'Registrar Entrega';
+      }
+    })();
+  </script>
+
+
+</body></html>

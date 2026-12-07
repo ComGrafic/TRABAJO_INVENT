@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escanear | Patrimonio Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b370a573bffa5c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1A365D',
+        'alert-orange': '#EA580C',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'neutral-badge': '#475569',
+        'on-neutral-badge': '#FFFFFF',
+        'neutral-badge-container': '#E2E8F0',
+        'on-neutral-badge-container': '#1E293B',
+        'light-primary': '#1A365D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3C',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#5A1C00',
+        'light-tertiary': '#455F88',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF1FF',
+        'light-on-tertiary-container': '#133057',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F3F7',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F4F3F7',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF9FD',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ADC7F7',
+        'dark-primary': '#ADC7F7',
+        'dark-on-primary': '#133057',
+        'dark-primary-container': '#1A365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#7F2B00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#92ACDA',
+        'dark-on-tertiary': '#001B3C',
+        'dark-tertiary-container': '#2D476F',
+        'dark-on-tertiary-container': '#D6E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#1A365D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full bg-light-surface lg:flex">
+    <aside aria-label="Menú lateral" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant/50 lg:sticky lg:top-0 lg:min-h-screen p-4 justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxf7Vsq7-SV9Yl_LBByYDDtWmQllPV9ZSHvuTjHq1jr1deN38iusAhZI2OTrsk4C4s3vFol5pSsJ4TKLEqG_dRD9WnKNmor1onPd1uKlFSBwbJDxscx_l-h_cBdHMgL15Vmj2eqsJNaAtlf4VyuVn8CABVd-5H2anyzt0Pc0r-Pk_PNX6ANM6udBuH0miAzbAXjwM1obgKeYZf16FPDJfZMW5q82strGmVp3VX_MXLAUWJWw" alt="Logo OCTA" class="h-8 w-auto object-contain" data-stitch-original-src="dcaf8c44a1cb7077===../../images/octa_logo.jpg">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Patrimonio</span>
+        </div>
+        <nav aria-label="Navegación PC" class="flex flex-col gap-1">
+          <a href="../inicio-dashboard/InicioDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">home</span><span>Inicio</span></a>
+          <a href="../inventario/Inventario.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Inventario</span></a>
+          <a href="../escanear/Escanear.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary-container/70 text-light-primary font-label text-label-md"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">qr_code_scanner</span><span>Escanear</span></a>
+          <a href="../entrega-bienes/EntregaBienes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">assignment_ind</span><span>Entregas</span></a>
+          <a href="../oficinas/Oficinas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">apartment</span><span>Oficinas</span></a>
+          <a href="../usuarios-responsables/UsuariosResponsables.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">group</span><span>Usuarios</span></a>
+          <a href="../historial-entregas/HistorialEntregas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md"><span class="material-symbols-outlined text-[20px]">history</span><span>Historial</span></a>
+          <a data-admin-only="true" href="../historial-entregas/HistorialEntregas.html?export=1" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-success hover:bg-success-container/40 font-label text-label-md"><span class="material-symbols-outlined text-[20px]">table_view</span><span>Exportar Excel</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0">
+      <div class="min-h-screen w-full max-w-[430px] lg:max-w-[1200px] mx-auto bg-light-surface relative pb-24 lg:pb-10 flex flex-col">
+    <!-- Camera Viewfinder Section -->
+    <section aria-label="Visor de cámara para escaneo" class="relative w-full h-[380px] bg-dark-surface overflow-hidden shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzrcAIlxwjZHFy0swsOXFG7jh26GkoeonYvdPOLib2CGt13o59z_FZ4bSMUNc3JnbxQF8Z4Y4XYmz8umFqZdsx6JlfvrxgXrkKv0orYzVRz6j9kaHHGWDfi27hXXGMr1arQqNCutLc7o-QCuqoaUpcahzH8DZKfzlMN0tEagaytcOdBcw25K2nKzvwMNOGjFP3YwyOSzQdbuLeRsi7PwmkxDXrfoVfzbwgUuwfFiQfcsWrwHGL7wF3MjZVRg" alt="Cámara enfocando etiqueta de código de barras en equipo CPU" class="w-full h-full object-cover opacity-80" data-stitch-original-src="a31e4018b5361a65===../../images/scanner_viewfinder.jpg">
+      <div class="absolute inset-0 bg-dark-surface/45"></div>
+
+      <!-- Top Overlay Bar -->
+      <header class="absolute top-0 left-0 right-0 z-20 px-page-margin pt-4 pb-6 bg-gradient-to-b from-dark-surface/85 via-dark-surface/60 to-transparent flex items-center justify-between">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Escanear código</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Apunta al código de barras o QR</p>
+        </div>
+
+        <!-- Botón Linterna -->
+        <button id="flashlight-btn" type="button" aria-pressed="false" aria-label="Activar linterna" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-dark-surface/80 text-light-on-primary border border-light-on-primary/30 hover:bg-dark-surface transition-colors duration-state-change ease-state-change">
+          <span id="flashlight-icon" class="material-symbols-outlined text-[18px]">flashlight_off</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Linterna</span>
+        </button>
+      </header>
+
+      <!-- Marco de escaneo central -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center pt-6 pointer-events-none">
+        <div class="relative w-64 h-40 rounded-md">
+          <!-- Corner Brackets -->
+          <span class="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-light-on-primary rounded-tl-sm"></span>
+          <span class="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-light-on-primary rounded-tr-sm"></span>
+          <span class="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-light-on-primary rounded-bl-sm"></span>
+          <span class="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-light-on-primary rounded-br-sm"></span>
+          <!-- Scan Line -->
+          <div class="absolute left-2 right-2 top-1/2 -translate-y-1/2 h-0.5 bg-alert-orange"></div>
+        </div>
+        <span data-design-text-token="mono-sm" class="mt-3 px-3 py-1 rounded-full bg-dark-surface/80 text-light-on-primary font-mono text-mono-sm tabular-nums">
+          Detectado: PAT-2025-0142
+        </span>
+      </div>
+
+      <!-- Botón Ingresar código manualmente -->
+      <div class="absolute bottom-4 left-0 right-0 px-page-margin flex justify-center z-20">
+        <button id="manual-code-toggle" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-primary shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Ingresar código manualmente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Manual Entry Panel (hidden by default) -->
+    <section id="manual-entry-panel" class="hidden px-page-margin pt-4">
+      <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/50 shadow-sm flex flex-col gap-gutter-sm">
+        <label for="manual-code-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Código patrimonial o N° de serie</label>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="manual-code-input" type="text" placeholder="Ej. PAT-2025-0142" class="flex-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          <button id="manual-search-btn" type="button" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">
+            Buscar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultado del bien encontrado -->
+    <main class="px-page-margin pt-4 flex-1 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bien encontrado</h2>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Escaneo exitoso</span>
+      </div>
+
+      <article class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQei9ET1tpAvnZBs6jPG6R_-czhGF7lglCITvze0KTf7kXDz63bU5PPttXTbMvYWcexV8TSKxmNXJPfzvSpMIg4V_G7DLDDEZ1ewB07HVQ985vvPMhqNwlc5MdrEioDOzTjuCI9pEAV-0KrTKV5bnOnDwIIvC-7y1QRpwuk-aPLcH15Z2-bTlHgPJTbRgNWCTI4ZF-0HmeK6c0KEXWLkWih6HM3pci_J965ubPoqb-gVimyke-BPgwnA" alt="CPU Dell OptiPlex 7010" class="w-20 h-20 rounded-md object-cover bg-light-surface-container-low shrink-0" data-stitch-original-src="9ec920ebd52cf314===../../images/asset_cpu_dell.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Disponible</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Stock: 6</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">CPU Dell OptiPlex 7010</h3>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">PAT-2025-0142</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">S/N: DL7010X992A · Almacén Central</p>
+          </div>
+        </div>
+
+        <!-- Opciones de acción: Ver ficha, Entregar, Mover de oficina -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-2 border-t border-light-outline-variant/30">
+          <!-- Ver ficha -->
+          <a href="../ficha-del-bien/FichaDelBien.html" class="inline-flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">Ver ficha</span>
+          </a>
+
+          <!-- Entregar -->
+          <a href="../entrega-bienes/EntregaBienes.html" class="inline-flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 hover:bg-light-surface-container active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_ind</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">Entregar</span>
+          </a>
+
+          <!-- Mover de oficina -->
+          <button id="move-office-btn" type="button" class="inline-flex flex-col items-center justify-center gap-1 px-2 py-2.5 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 hover:bg-light-surface-container active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drive_file_move</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-center">Mover oficina</span>
+          </button>
+        </div>
+
+        <p id="move-feedback" class="hidden font-body text-body-sm text-light-primary bg-light-primary-container/40 rounded-md px-3 py-2">
+          Listo para reubicar: selecciona la oficina destino en el módulo de traslado.
+        </p>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation (4 tabs, móvil) -->
+    <nav aria-label="Navegación principal" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 max-w-[430px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../inicio-dashboard/InicioDashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">home</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../inventario/Inventario.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inventario</span>
+          </a>
+        </li>
+        <li>
+          <a href="../escanear/Escanear.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full bg-light-primary-container/60">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">qr_code_scanner</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Escanear</span>
+          </a>
+        </li>
+        <li>
+          <a href="../oficinas/Oficinas.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center px-4 py-0.5 rounded-full">
+              <span class="material-symbols-outlined text-[22px]">apartment</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Oficinas</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const flashBtn = document.getElementById('flashlight-btn');
+      const flashIcon = document.getElementById('flashlight-icon');
+      const manualToggle = document.getElementById('manual-code-toggle');
+      const manualPanel = document.getElementById('manual-entry-panel');
+      const moveBtn = document.getElementById('move-office-btn');
+      const moveFeedback = document.getElementById('move-feedback');
+
+      if (flashBtn && flashIcon) {
+        flashBtn.addEventListener('click', () => {
+          const isOn = flashBtn.getAttribute('aria-pressed') === 'true';
+          flashBtn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          flashIcon.textContent = isOn ? 'flashlight_off' : 'flashlight_on';
+        });
+      }
+
+      if (manualToggle && manualPanel) {
+        manualToggle.addEventListener('click', () => {
+          manualPanel.classList.toggle('hidden');
+        });
+      }
+
+      if (moveBtn && moveFeedback) {
+        moveBtn.addEventListener('click', () => {
+          moveFeedback.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
