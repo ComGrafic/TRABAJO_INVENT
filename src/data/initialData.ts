@@ -8,17 +8,19 @@ import type {
   ResponsibleUser,
 } from '../types';
 
+const BASE = import.meta.env.BASE_URL || '/';
+
 export const ASSET_IMAGES: Record<string, string> = {
-  CPU: '/src/assets/images/asset_cpu_dell_1796509184105.jpg',
-  Monitores: '/src/assets/images/asset_monitor_lg_1796509184648.jpg',
-  Monitor: '/src/assets/images/asset_monitor_lg_1796509184648.jpg',
-  UPS: '/src/assets/images/asset_ups_apc_1796509184987.jpg',
-  Escritorios: '/src/assets/images/asset_escritorio_1796509184452.jpg',
-  Escritorio: '/src/assets/images/asset_escritorio_1796509184452.jpg',
-  Sillas: '/src/assets/images/asset_silla_ergo_1796509184887.jpg',
-  Silla: '/src/assets/images/asset_silla_ergo_1796509184887.jpg',
-  Impresoras: '/src/assets/images/asset_impresora_1796509185721.jpg',
-  Impresora: '/src/assets/images/asset_impresora_1796509185721.jpg',
+  CPU: `${BASE}src/assets/images/asset_cpu_dell_1796509184105.jpg`,
+  Monitores: `${BASE}src/assets/images/asset_monitor_lg_1796509184648.jpg`,
+  Monitor: `${BASE}src/assets/images/asset_monitor_lg_1796509184648.jpg`,
+  UPS: `${BASE}src/assets/images/asset_ups_apc_1796509184987.jpg`,
+  Escritorios: `${BASE}src/assets/images/asset_escritorio_1796509184452.jpg`,
+  Escritorio: `${BASE}src/assets/images/asset_escritorio_1796509184452.jpg`,
+  Sillas: `${BASE}src/assets/images/asset_silla_ergo_1796509184887.jpg`,
+  Silla: `${BASE}src/assets/images/asset_silla_ergo_1796509184887.jpg`,
+  Impresoras: `${BASE}src/assets/images/asset_impresora_1796509185721.jpg`,
+  Impresora: `${BASE}src/assets/images/asset_impresora_1796509185721.jpg`,
 };
 
 export const INITIAL_ADMINS: AdminAccount[] = [
