@@ -73,7 +73,7 @@ Para que el inicio de sesión con Google y correo funcione en GitHub Pages:
 Requiere Node.js 20+ instalado:
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
 

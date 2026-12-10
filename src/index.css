@@ -158,6 +158,18 @@
     letter-spacing: 0.2px;
     font-weight: 500;
   }
+  .duration-state-change {
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  .duration-surface-enter {
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  .duration-surface-exit {
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
+  }
 }
 
 .material-symbols-outlined {
