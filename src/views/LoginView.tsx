@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   updateProfile,
 } from 'firebase/auth';
 import { OctaLogo } from '../components/OctaLogo';
@@ -13,6 +15,7 @@ import { auth, googleProvider } from '../firebase';
 
 function mapAuthError(err: unknown): string {
   const code = (err as { code?: string })?.code || '';
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'tu dominio';
   switch (code) {
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
@@ -27,9 +30,16 @@ function mapAuthError(err: unknown): string {
     case 'auth/too-many-requests':
       return 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
     case 'auth/operation-not-allowed':
-      return 'El acceso con Correo/Contraseña aún no está habilitado en Firebase Console. Actívalo en Authentication → Sign-in method o usa Continuar con Google.';
+      return 'Este método de acceso (Google o Correo/Contraseña) no está activado en Firebase Console → Authentication → Sign-in method.';
+    case 'auth/unauthorized-domain':
+      return `El dominio "${host}" no está autorizado en Firebase. Agrégalo en Firebase Console → Authentication → Settings → Authorized domains.`;
+    case 'auth/popup-blocked':
+      return 'El navegador bloqueó la ventana emergente de Google. Permite ventanas emergentes o intenta de nuevo.';
     case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
       return 'Se cerró la ventana de inicio de sesión antes de completar el acceso.';
+    case 'auth/account-exists-with-different-credential':
+      return 'Ya existe una cuenta registrada con ese correo usando otro método de acceso.';
     case 'auth/network-request-failed':
       return 'Error de red. Verifica tu conexión a internet.';
     default:
@@ -67,6 +77,18 @@ export const LoginView: React.FC = () => {
     kind: 'error' | 'warning' | 'success';
   } | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    getRedirectResult(auth).catch((err) => {
+      if (active) {
+        setFeedback({ msg: mapAuthError(err), kind: 'error' });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const email = loginEmail.trim().toLowerCase();
@@ -96,7 +118,17 @@ export const LoginView: React.FC = () => {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setFeedback({ msg: mapAuthError(err), kind: 'error' });
+      const code = (err as { code?: string })?.code || '';
+      if (code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr) {
+          setFeedback({ msg: mapAuthError(redirectErr), kind: 'error' });
+        }
+      } else {
+        setFeedback({ msg: mapAuthError(err), kind: 'error' });
+      }
     } finally {
       setBusy(false);
     }
